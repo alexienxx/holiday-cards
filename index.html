@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#fcf9f2" />
+    <meta
+      name="description"
+      content="Send a little holiday magic with illustrated Christmas and New Year postcards. Add a note, choose a melody, and share for free."
+    />
+    <title>Post & Pine · Holiday postcards</title>
+    <link rel="icon" href="stamp.svg" />
+    <link
+      rel="preload"
+      href="fonts/cormorant-garamond-600-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/great-vibes-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="cards.js"></script>
+    <script defer src="music.js"></script>
+    <script defer src="friends.js"></script>
+    <script defer src="paint.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="gif.js"></script>
+    <script defer src="video.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#gallery"
+          ><img src="stamp.svg" width="46" height="46" alt="" />Post &amp; Pine</a
+        >
+        <nav aria-label="Main">
+          <a href="#gallery" id="galleryLink">Gallery</a
+          ><a href="#video-0" id="videoLink"><i data-icon="film"></i>Videos</a
+          ><a href="#saved" id="savedLink"><i data-icon="heart"></i>Saved<span id="count"></span></a>
+        </nav>
+        <button id="help"><i data-icon="help"></i><span>How it works</span></button>
+      </div>
+    </header>
+    <main id="gallery">
+      <section class="hero">
+        <div>
+          <h1>Holiday <em>postcards</em></h1>
+          <p>Choose a card, add a personal note, and send a little magic.</p>
+          <div class="filters" aria-label="Filter by holiday" role="group">
+            <button data-filter="all" aria-pressed="true"><i data-icon="grid"></i>All cards</button>
+            <button data-filter="christmas" aria-pressed="false">
+              <i data-icon="tree"></i>Christmas
+            </button>
+            <button data-filter="new" aria-pressed="false"><i data-icon="spark"></i>New Year</button>
+          </div>
+        </div>
+      </section>
+      <div class="wrap">
+        <div class="section-title">
+          <h2 id="collection">All cards</h2>
+          <span id="total" aria-live="polite"></span><span class="rule"></span
+          ><button id="motion" aria-pressed="false"></button>
+        </div>
+        <div id="grid"></div>
+        <div id="empty" hidden>
+          <h3>No saved cards here yet.</h3>
+          <p>Tap the heart on a design to keep it on this device.</p>
+          <a href="#gallery">Browse all cards</a>
+        </div>
+      </div>
+    </main>
+    <main id="editor" class="wrap" hidden>
+      <div class="topline">
+        <button id="back"><i data-icon="left"></i> <span>Gallery</span></button>
+        <h1 id="cardTitle" tabindex="-1"></h1>
+        <button id="saveDesign" aria-label="Save design"><i data-icon="heart"></i></button>
+      </div>
+      <div class="studio">
+        <section class="preview" aria-label="Card preview">
+          <div class="stage">
+            <button id="turn" aria-label="Turn card over">
+              <canvas id="card" width="720" height="1280"></canvas>
+            </button>
+            <button id="large" aria-label="Full-screen preview"><i data-icon="expand"></i></button>
+            <button id="listen" aria-label="Play music"><i data-icon="play"></i></button>
+          </div>
+          <div class="controls">
+            <button id="flip"><i data-icon="flip"></i>Open card</button
+            ><button id="pauseArt">Pause motion</button>
+          </div>
+        </section>
+        <section class="tools" aria-label="Personalize">
+          <button id="mode"><i data-icon="film"></i>Make a video with this card</button>
+          <section id="movieTools" hidden>
+            <h2>Make a video</h2>
+            <p>Choose a scene and add a little company. Your note appears when the card opens.</p>
+            <label>Scene<select id="scene"></select></label>
+            <fieldset>
+              <legend>Characters</legend>
+              <div id="friends" class="row"></div>
+            </fieldset>
+            <div class="arrange">
+              <label
+                >Position<select id="position">
+                  <option value="right">Right</option>
+                  <option value="left">Left</option>
+                  <option value="center">Center</option>
+                </select></label
+              >
+              <label
+                >Extra effect<select id="effect">
+                  <option value="">Original scene</option>
+                  <option value="snow">Soft snow</option>
+                  <option value="glitter">Gold dust</option>
+                  <option value="comet">Shooting star</option>
+                </select></label
+              >
+            </div>
+            <button id="previewMovie"><i data-icon="play"></i>Preview 8 seconds</button>
+          </section>
+          <div class="editTitle">
+            <h2>Write your note</h2>
+            <button id="clear">Clear</button>
+          </div>
+          <div class="sheet">
+            <label>To<input id="to" placeholder="Their name" autocomplete="off" dir="auto" /></label>
+            <textarea
+              id="message"
+              rows="4"
+              placeholder="Write a holiday wish…"
+              aria-label="Your message"
+              aria-describedby="counter"
+              dir="auto"
+            ></textarea>
+            <label>From<input id="from" placeholder="Your name" autocomplete="off" dir="auto" /></label>
+          </div>
+          <div class="hints">
+            <span><i data-icon="lock"></i>Your words stay on your phone.</span><span id="counter"></span>
+          </div>
+          <div class="options">
+            <fieldset>
+              <legend>Handwriting</legend>
+              <div class="row" id="fonts"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Ink</legend>
+              <div class="row" id="inks"></div>
+            </fieldset>
+          </div>
+          <div class="sound">
+            <button id="soundPlay" aria-label="Play music"><i data-icon="play"></i></button
+            ><label>Music<select id="tune"></select></label><span id="musicStatus" role="status"></span>
+          </div>
+          <div id="alert" role="status"></div>
+          <div class="exports">
+            <button id="download" class="primary"><i data-icon="down"></i>Download card</button
+            ><button id="share"><i data-icon="share"></i>Share</button>
+          </div>
+          <div class="movie">
+            <button id="animate"><i data-icon="film"></i>Download animated</button
+            ><small id="experimental">Experimental</small>
+          </div>
+          <p id="videoInfo">
+            Video uses the selected track even when playback is paused. Choose No music for a silent
+            clip.
+          </p>
+          <button id="gif">Download silent animation (GIF)</button>
+          <p id="status" role="status"></p>
+          <div id="output" hidden>
+            <a id="openFile" target="_blank" rel="noopener">Open file to save</a
+            ><button id="shareFile">Share file</button>
+          </div>
+          <section id="clips" hidden>
+            <h2>Ready to send</h2>
+            <p>Download a finished MP4 with music. These clips don’t include your personal note.</p>
+            <div id="previews"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+    <footer class="wrap">
+      <span>Made with care by Alexièn</span><button id="credits">Art &amp; music credits</button
+      ><a href="https://buymeacoffee.com/xxalexien" target="_blank" rel="noreferrer">Buy me a coffee</a>
+    </footer>
+    <div id="shade" hidden>
+      <section role="dialog" aria-modal="true" aria-labelledby="modalHeading" id="dialog">
+        <button id="close" aria-label="Close"><i data-icon="close"></i></button>
+        <h2 id="modalHeading"></h2>
+        <div id="details"></div>
+      </section>
+    </div>
+    <noscript>Turn on JavaScript to make a postcard.</noscript>
+  </body>
+</html>
