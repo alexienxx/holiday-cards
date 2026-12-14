@@ -1,0 +1,38 @@
+buildscript {
+    repositories { google(); mavenCentral() }
+    dependencies { classpath 'com.android.tools.build:gradle:8.13.0' }
+}
+apply plugin: 'com.android.application'
+
+def assetsDir = layout.buildDirectory.dir('pineAssets')
+tasks.register('bundlePostcards', Sync) {
+    from('..') {
+        include 'art/*.jpg', 'clips/*.jpg', 'clips/*.mp4', 'fonts/*', 'index.html',
+                'style.css', 'stamp.svg', 'icon*.png', 'manifest.webmanifest',
+                'cards.js', 'paint.js', 'app.js', 'music.js', 'friends.js', 'video.js',
+                'gif.js', 'device.js', 'LICENSE'
+    }
+    into assetsDir
+}
+android {
+    namespace 'io.github.alexienxx.postpine'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'io.github.alexienxx.postpine'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+    }
+    sourceSets.main.assets.srcDir assetsDir
+    androidResources { noCompress += ['mp4'] }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+tasks.named('preBuild').configure { dependsOn 'bundlePostcards' }
+dependencies {
+    implementation 'androidx.webkit:webkit:1.14.0'
+    implementation 'androidx.core:core:1.17.0'
+}

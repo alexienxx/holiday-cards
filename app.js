@@ -333,6 +333,7 @@ function route() {
     : icon('film') + 'Make a video with this card';
   $('mode').onclick = () => (location.hash = (videoMode ? 'card-' : 'video-') + id);
   current = id;
+  if(id>=0&&!hasNote(note()))restoreDraft();
   ready = false;
   clearFile();
   fullscreen(false);
@@ -357,6 +358,7 @@ function route() {
   $('back').onclick = () => (location.hash = favoriteView ? 'saved' : 'gallery');
   updateFavorite($('saveDesign'), id);
   $('tune').value = selections.get(id) || cards[id][2].toString();
+  if(hasNote(note())&&$('resume').hidden)saveDraft();
   $('card').getContext('2d').clearRect(0, 0, 1080, 1920);
   sync();
   $('status').textContent = 'Loading your card…';
@@ -390,6 +392,7 @@ function renderStill() {
   return cv;
 }
 async function offer(blob, ext, share) {
+  if(packaged){clearFile();return nativeExport(blob,ext,share)}
   const name = 'post-and-pine-' + (current + 1) + '.' + ext;
   clearFile();
   objectURL = URL.createObjectURL(blob);
@@ -446,7 +449,7 @@ function modal(title, text) {
 $('help').onclick = () =>
   modal(
     'How it works',
-    '<p>Pick a design and tap the picture to turn it over. Add names and a message on the lined paper. Your note follows you as you try other designs until you clear it or reload this page.</p><p>Choose Videos to add characters, a special effect and music. Preview the clip or download a ready-made MP4. Animated recording depends on your browser.</p><p>Tap play to hear the music. Download card saves the illustration and your note together as a still PNG. Share sends the picture to your device’s share menu where supported.</p><p>Hearts save your favorite designs on this device. No account needed.</p>',
+    '<p>Pick a design and tap the picture to turn it over. Add names and a message on the lined paper. Your note follows you as you try other designs until you clear it. A draft can be recovered on this device for up to 24 hours.</p><p>Choose Videos to add characters, a special effect and music. Preview the clip or download a ready-made MP4. Animated recording depends on your browser.</p><p>Tap play to hear the music. Download card saves the illustration and your note together as a still PNG. Share sends the picture to your device’s share menu where supported.</p><p>Hearts save your favorite designs on this device. No account needed.</p>',
   );
 $('credits').onclick = () =>
   modal(

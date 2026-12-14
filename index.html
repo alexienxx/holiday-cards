@@ -9,6 +9,8 @@
       content="Send a little holiday magic with illustrated Christmas and New Year postcards. Add a note, choose a melody, and share for free."
     />
     <title>Post & Pine · Holiday postcards</title>
+    <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
     <link rel="icon" href="stamp.svg" />
     <link
       rel="preload"
@@ -29,7 +31,7 @@
     <script defer src="music.js"></script>
     <script defer src="friends.js"></script>
     <script defer src="paint.js"></script>
-    <script defer src="app.js"></script>
+    <script defer src="device.js"></script><script defer src="app.js"></script>
     <script defer src="gif.js"></script>
     <script defer src="video.js"></script>
   </head>
@@ -47,7 +49,7 @@
         <button id="help"><i data-icon="help"></i><span>How it works</span></button>
       </div>
     </header>
-    <main id="gallery">
+    <main id="gallery"><div class="quick"><button id="resume" hidden>Resume my draft</button><a id="install" href="install.html">Get the app</a></div>
       <section class="hero">
         <div>
           <h1>Holiday <em>postcards</em></h1>
@@ -143,7 +145,7 @@
           <div class="hints">
             <span><i data-icon="lock"></i>Your words stay on your phone.</span><span id="counter"></span>
           </div>
-          <div class="options">
+          <p id="draftStatus">Your note is saved on this device. Clear removes the draft.</p><div class="options">
             <fieldset>
               <legend>Handwriting</legend>
               <div class="row" id="fonts"></div>

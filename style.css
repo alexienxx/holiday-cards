@@ -1230,3 +1230,10 @@ body.modal .controls button:hover {
     bottom: 6px;
   }
 }
+
+.quick{display:flex;align-items:center;justify-content:center;gap:12px;padding:0 12px;background:#eff1e6}
+.quick a,.quick button{font-size:14px;min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-decoration:underline}
+.quick:has([hidden]+[hidden]){display:none}
+#draftStatus{color:#555f56;font-size:13px;margin:6px 0}
+@media(display-mode:standalone){#install{display:none}}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-top:env(safe-area-inset-top)}

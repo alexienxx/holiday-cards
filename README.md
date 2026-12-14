@@ -10,6 +10,14 @@ A Christmas gift from Alexièn. Choose from 20 Christmas and 20 New Year scenes,
 <img src="docs/card-5.png" width="30%" alt="A gingerbread cottage, a waving bear and a greeting for Sofía">
 </p>
 
+## Install
+
+[Get the app](https://alexienxx.github.io/holiday-cards/install.html) · [Android APK download](https://github.com/alexienxx/holiday-cards/releases/download/v1.0.0/Post-and-Pine-1.0.0.apk) · [Release and checksum](https://github.com/alexienxx/holiday-cards/releases/tag/v1.0.0)
+
+**Android** — The signed APK includes the gallery, fonts, editor and clips. It runs offline with no internet, microphone, contacts or shared storage permission. Use Android’s document picker to save a file, or the share sheet to send it. Requires Android 7+ and a recent Android System WebView. Direct installation outside Google Play is subject to your device’s security settings. The website also works without installing an APK.
+
+**iPhone and iPad** — Open the gallery in Safari, tap Share, select Add to Home Screen, turn on Open as Web App if offered, and tap Add. Launch it once with connectivity so it can cache the artwork. This is a Home Screen web app. No native iOS binary is included.
+
 ## Make a card
 
 1. Tap a picture. Tap again to flip it. The expand button opens an enlarged preview. The heart saves a favorite design on this device.
@@ -21,7 +29,7 @@ A Christmas gift from Alexièn. Choose from 20 Christmas and 20 New Year scenes,
 
 Tap **Videos** or **Make a video with this card**. Pick a scene, character, position and effect. Try a snowman, a waving bear, a penguin, or two friends together. Preview the eight-second clip. A personal message opens after three seconds. The rendered video uses the selected music even when preview playback is paused. Select **No music** for a silent clip.
 
-- **Download animated** is experimental. Keep the tab visible during recording. Supported browsers produce a 720 × 1280 MP4 or WebM depending on their encoder. Your receiving app may have different format support.
+- **Download animated** is experimental. Keep the tab visible during recording. Supported browsers produce MP4 or WebM depending on their encoder. Mobile recording targets 540 × 960 at 15 fps, desktop 720 × 1280 at 24 fps. Your receiving app may have different format support.
 - **Download silent animation** makes an eight-second 360 × 640 GIF with a reduced color palette, without a video recorder.
 - **Ready to send** offers four prebuilt portrait MP4s with music. These are evergreen greetings without a year or personal message. They use H.264 Constrained Baseline and AAC. [Village friends](clips/village.mp4) · [Gingerbread](clips/gingerbread.mp4) · [Midnight](clips/midnight.mp4) · [Lanterns](clips/lanterns.mp4)
 
@@ -29,9 +37,9 @@ The New Year printed by the editor is calculated on the device. It keeps the cur
 
 ## Privacy and compatibility
 
-The site is static. Images and fonts load from the same origin. Music is synthesized locally. Favorites store design IDs in local storage when available. Names and notes stay in page memory while you switch designs. Reloading or closing the page clears the draft. Save the finished file first. The site does not send your note to a server or put it in a URL. Hosting still involves ordinary requests to GitHub Pages. Files you download or share include the visible words. The destination app controls what happens to shared files.
+The site is static. Images and fonts load from the same origin. Music is synthesized locally. Favorites store design IDs in local storage when available. One draft is stored in local browser or WebView storage, including the names, words, scene and styling. Use Resume my draft to reopen it. The app drops expired drafts on the next load after 24 hours. An open editor may renew this interval. Use Clear on a shared device. This is local storage, not encrypted storage. Private browsing, clearing storage, eviction or uninstalling can remove it. On Android, temporary shared files are eligible for cleanup at startup after 24 hours. The site does not send your note to a server or put it in a URL. Hosting still involves ordinary requests to GitHub Pages. Files you download or share include the visible words. The destination app controls what happens to shared files.
 
-A browser with JavaScript and canvas is required. Internet access is needed to load assets. Hardware, operating system, available storage, and browser support affect sound, sharing and recording. On older phones, try the PNG or the ready-made MP4s first.
+A browser with JavaScript and canvas is required. The hosted app needs internet access on first use. A service worker caches the gallery and clips where supported. The browser may evict that cache. Hardware, operating system, available storage, and browser support affect sound, sharing and recording. On older phones, try the PNG or the ready-made MP4s first.
 
 ## Run locally
 
@@ -50,6 +58,10 @@ Open [the local gallery](http://127.0.0.1:4827/). Use HTTPS when hosting the sit
 3. Add the ID to `order`. Include it in `isNewYear` for a New Year card. Keep existing IDs stable. Add any custom effects in `paint.js`. The editor, PNG, GIF, and video share the same drawing functions.
 4. Check the cover, a short note and a long note on a narrow phone and in landscape. Record the artwork credit and license.
 
+## Android builds
+
+Use JDK 17 or 21, the Android SDK with platform 36, Build Tools 36.0.0 and Gradle 8.13. Set ANDROID_HOME and run `gradle -p android assembleRelease` from the repository root. Sign the unsigned release with your own private keystore using Android apksigner. Never commit signing credentials. Forks should choose a distinct application ID and matching FileProvider authority. For web changes, update the cache version and asset list in sw.js.
+
 ## Browser checks
 
 From the repository root, with the local server running in a separate terminal, install the optional test tools locally.
@@ -58,11 +70,12 @@ From the repository root, with the local server running in a separate terminal, 
 npm install --no-save --package-lock=false playwright@1.58.2
 npx playwright install chromium webkit firefox
 node tests/smoke.cjs
+node tests/recovery.cjs
 ```
 
 Pass a single profile name to limit the run, for example `node tests/smoke.cjs ios`. Set `SITE` to an HTTPS deployment URL ending with a slash to check that deployment. To regenerate the four prebuilt clips, install FFmpeg with libx264 and AAC on PATH and the optional npm package sharp alongside Playwright. Run `node tests/render-clips.cjs` against the local server. This rewrites the four clips and their posters.
 
-Tested with Playwright on Windows in Chromium (Pixel 5 at 393 × 727 and desktop at 1440 × 950), WebKit (iPhone SE at 320 × 568 and tablet at 768 × 1024) and Firefox (1280 × 720). Checks cover orientation changes, all 40 animated scenes on desktop, filtering, favorites, text retention across navigation, fonts and ink, overlong notes, reduced motion, PNG download and share fallback, video settings, and same-origin requests. Chromium tests exercise audio start and stop with output muted. The two phone profiles also export GIFs. Chromium produced custom MP4s. The tested WebKit environment used the fallback. Device profiles simulate browser behavior. Physical phones, older OS releases, silent switches, system share sheets, delivery into individual social apps and perceptual audio quality still need hands-on testing.
+Tested with Playwright on Windows in Chromium (Pixel 5 at 393 × 727 and desktop at 1440 × 950), WebKit (iPhone SE at 320 × 568 and tablet at 768 × 1024) and Firefox (1280 × 720). Checks cover orientation changes, all 40 animated scenes on desktop, filtering, favorites, text retention across navigation, fonts and ink, overlong notes, reduced motion, PNG download and share fallback, video settings, and same-origin requests. Chromium tests exercise audio start and stop with output muted. The two phone profiles also export GIFs. Chromium produced custom MP4s. The tested WebKit environment used the fallback. Device profiles simulate browser behavior. The recovery suite turns off its own temporary server and reopens the editor offline. An Android API 36 emulator also exercised signed APK installation, document picker saves, the native share sheet, landscape layout, force-stop and recovery, and a same-signer reinstall. Physical phones, older OS releases, iOS Home Screen installation, silent switches, delivery into individual social apps and perceptual audio quality still need hands-on testing.
 
 ## Credits and license
 

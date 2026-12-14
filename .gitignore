@@ -3,3 +3,12 @@ test-results/
 .DS_Store
 *.log
 .env*
+android/.gradle/
+android/build/
+android/local.properties
+*.apk
+*.jks
+*.keystore
+*.p12
+*.aab
+*.idsig

@@ -136,8 +136,10 @@ function record() {
     img = photo,
     track = $('tune').value;
   const cv = document.createElement('canvas');
-  cv.width = 720;
-  cv.height = 1280;
+  const mobile = packaged || /Android|iPhone|iPad/.test(navigator.userAgent);
+  cv.width = mobile ? 540 : 720;
+  cv.height = mobile ? 960 : 1280;
+  const fps = mobile ? 15 : 24;
   const parts = [];
   let recorder,
     stream,
@@ -186,7 +188,7 @@ function record() {
   abortRecording = abort;
   try {
     filmFrame(cv, img, id, n, 0);
-    stream = cv.captureStream(24);
+    stream = cv.captureStream(fps);
     if (track !== 'off') {
       mixer = new (window.AudioContext || window.webkitAudioContext)();
       const destination = mixer.createMediaStreamDestination();
@@ -194,7 +196,7 @@ function record() {
       stopSong = song(mixer, +track, destination);
       mixer.resume().catch(abort);
     }
-    recorder = new MediaRecorder(stream, { mimeType: format, videoBitsPerSecond: 4000000 });
+    recorder = new MediaRecorder(stream, { mimeType: format, videoBitsPerSecond: mobile ? 1900000 : 4000000 });
     recorder.ondataavailable = (e) => {
       if (e.data.size) parts.push(e.data);
     };
@@ -205,6 +207,7 @@ function record() {
     };
     recorder.start();
     const start = performance.now();
+    let last = -Infinity;
     function step(now) {
       if (ended) return;
       const t = (now - start) / 1000;
@@ -212,10 +215,12 @@ function record() {
         recorder.stop();
         return;
       }
+      if (now - last < 1000 / fps - 2) { requestAnimationFrame(step); return; }
+      last = now;
       filmFrame(cv, img, id, n, t);
       const ctx = $('card').getContext('2d');
       ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.drawImage(cv, 0, 0);
+      ctx.drawImage(cv, 0, 0, $('card').width, $('card').height);
       $('status').textContent = 'Recording… ' + Math.ceil(8 - t) + ' seconds left. Keep this page open.';
       requestAnimationFrame(step);
     }
@@ -252,4 +257,4 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden && abortRecording) abortRecording();
 });
 addEventListener('hashchange', () => document.querySelectorAll('video').forEach((v) => v.pause()));
-route();
+setupDevice();route();
