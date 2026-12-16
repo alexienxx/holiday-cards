@@ -49,6 +49,24 @@
         <button id="help"><i data-icon="help"></i><span>How it works</span></button>
       </div>
     </header>
+    <aside id="statsChoice" aria-label="Optional site counts" hidden>
+      <div class="wrap">
+        <div>
+          <strong>May we count visits and exports?</strong>
+          <span>Your words, pictures and names stay on this device.</span>
+          <details>
+            <summary>Privacy &amp; details</summary>
+            <p>With your permission, Post &amp; Pine counts page loads by device category, exports by public design number, PNG download requests, ready-made clip downloads and taps on Share. We can’t tell who visited or whether a file was delivered.</p>
+            <p>Cloudflare handles normal connection data such as your IP address. Our counter keeps daily totals in the EU for 90 days, with no IP logs, cookies or visitor IDs. Provider recovery copies can persist for up to 30 additional days. GitHub hosts the site and reports APK downloads separately.</p>
+            <p>Both choices keep every feature available. We remember your choice in this browser. You can stop future counts under Privacy in the footer. Past totals cannot be linked back to you.</p>
+          </details>
+        </div>
+        <div class="statsButtons">
+          <button id="statsNo" type="button">No thanks</button>
+          <button id="statsYes" type="button">Allow counts</button>
+        </div>
+      </div>
+    </aside>
     <main id="gallery"><div class="quick"><button id="resume" hidden>Resume my draft</button><a id="install" href="install.html">Get the app</a></div>
       <section class="hero">
         <div>
@@ -187,6 +205,7 @@
       </div>
     </main>
     <footer class="wrap">
+      <button id="statsSettings" aria-controls="statsChoice" aria-expanded="false" hidden>Privacy</button>
       <span>Made with care by Alexièn</span><button id="credits">Art &amp; music credits</button
       ><a href="https://buymeacoffee.com/xxalexien" target="_blank" rel="noreferrer">Buy me a coffee</a>
     </footer>

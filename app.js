@@ -391,8 +391,14 @@ function renderStill() {
   paint(cv, photo, current, n, 5, hasNote(n));
   return cv;
 }
+// A returning visitor may still have the previous device.js in the browser cache.
+function countAction(action, id) {
+  if (typeof totals !== 'undefined') totals.record(action, id);
+}
 async function offer(blob, ext, share) {
   if(packaged){clearFile();return nativeExport(blob,ext,share)}
+  const design = current;
+  if (blob.size) countAction(ext === 'png' ? 'png' : ext === 'gif' ? 'gif' : 'video', design);
   const name = 'post-and-pine-' + (current + 1) + '.' + ext;
   clearFile();
   objectURL = URL.createObjectURL(blob);
@@ -407,7 +413,7 @@ async function offer(blob, ext, share) {
     can = !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] }));
   } catch (e) {}
   $('shareFile').hidden = !can;
-  $('shareFile').onclick = async () => {
+  const shareOutput = async () => {
     try {
       await navigator.share({ files: [file] });
       $('status').textContent = 'File sent to the share menu.';
@@ -416,12 +422,14 @@ async function offer(blob, ext, share) {
         e.name === 'AbortError' ? 'Sharing canceled.' : 'Open the file and share it from your device.';
     }
   };
-  if (share && can) return $('shareFile').onclick();
+  $('shareFile').onclick = () => { countAction('share'); return shareOutput(); };
+  if (share && can) return shareOutput();
   const link = document.createElement('a');
   link.download = name;
   link.href = objectURL;
   document.body.appendChild(link);
   link.click();
+  if (ext === 'png' && blob.size) countAction('save', design);
   link.remove();
   $('status').textContent =
     (share ? 'File sharing is unavailable here. ' : '') +
@@ -437,7 +445,7 @@ function still(share) {
   }, 'image/png');
 }
 $('download').onclick = () => still(false);
-$('share').onclick = () => still(true);
+$('share').onclick = () => { countAction('share'); still(true); };
 $('animate').hidden = $('experimental').hidden = true;
 function modal(title, text) {
   $('modalHeading').textContent = title;

@@ -2,7 +2,7 @@
 
 [Make a holiday postcard](https://alexienxx.github.io/holiday-cards/) · [Open the video studio](https://alexienxx.github.io/holiday-cards/#video-0)
 
-A Christmas gift from Alexièn. Choose from 20 Christmas and 20 New Year scenes, write on lined paper, and send a little piece of your winter to someone you love. Free to use and fork. No account, ads, analytics, or watermark.
+A Christmas gift from Alexièn. Choose from 20 Christmas and 20 New Year scenes, write on lined paper, and send a little piece of your winter to someone you love. Free to use and fork. No account, ads, tracking cookies, or watermark. The official web gallery offers optional usage counts.
 
 <p>
 <img src="docs/card-0.png" width="30%" alt="A moonlit village with a handwritten note for Emma">
@@ -37,6 +37,16 @@ The New Year printed by the editor is calculated on the device. It keeps the cur
 
 ## Privacy and compatibility
 
+### Optional counts on the official website
+
+Nothing is counted by our app unless you choose **Allow counts**. **No thanks** keeps every feature available. Use **Privacy** in the footer to change your choice. The browser remembers only a yes/no preference for this purpose. Global Privacy Control and Do Not Track disable counting. The offline Android app, local development and forks do not report to the official counter.
+
+The official gallery sends one short code per counted action to a dedicated Cloudflare Worker. Loads are split into phone, tablet and desktop estimates. File creation and PNG download requests include a public design number. Taps on Share and ready-made clip download requests are separate counts. There is no visitor ID, fingerprint, advertising cookie, analytics SDK, draft, note, name, file, URL or share recipient in the event. A request to save or share cannot prove delivery. Closing the page, going offline or blocking requests can reduce counts. There is no replay queue.
+
+Cloudflare processes ordinary network metadata, including IP addresses. The collector does not store IP addresses or raw event logs. It increments daily totals in an EU D1 database for up to 90 calendar days in Rome time. Provider recovery copies can persist for up to 30 additional days. Withdrawing permission stops future counts. We cannot identify someone's contributions to past totals. GitHub hosts the pages and counts release file downloads independently. See [Cloudflare privacy](https://www.cloudflare.com/privacypolicy/) and [GitHub privacy](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+
+### On this device
+
 The site is static. Images and fonts load from the same origin. Music is synthesized locally. Favorites store design IDs in local storage when available. One draft is stored in local browser or WebView storage, including the names, words, scene and styling. Use Resume my draft to reopen it. The app drops expired drafts on the next load after 24 hours. An open editor may renew this interval. Use Clear on a shared device. This is local storage, not encrypted storage. Private browsing, clearing storage, eviction or uninstalling can remove it. On Android, temporary shared files are eligible for cleanup at startup after 24 hours. The site does not send your note to a server or put it in a URL. Hosting still involves ordinary requests to GitHub Pages. Files you download or share include the visible words. The destination app controls what happens to shared files.
 
 A browser with JavaScript and canvas is required. The hosted app needs internet access on first use. A service worker caches the gallery and clips where supported. The browser may evict that cache. Hardware, operating system, available storage, and browser support affect sound, sharing and recording. On older phones, try the PNG or the ready-made MP4s first.
@@ -50,6 +60,8 @@ python -m http.server 4827 --bind 127.0.0.1
 ```
 
 Open [the local gallery](http://127.0.0.1:4827/). Use HTTPS when hosting the site for file sharing. GitHub Pages serves the root of the main branch.
+
+Run `node tests/counts.cjs` with the Playwright setup below to check consent, withdrawal and network boundaries. The test intercepts the collector locally. The private dashboard and Cloudflare credentials are outside the public site.
 
 ## Add a design
 

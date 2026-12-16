@@ -1,5 +1,5 @@
 'use strict';
-const cacheName='post-and-pine-v1.0.0';
+const cacheName='post-and-pine-web-v1.1.0';
 const root=new URL('./',self.location.href).href;
 const paths=[
  './','index.html','install.html','style.css','manifest.webmanifest','stamp.svg','icon192.png','icon512.png',
